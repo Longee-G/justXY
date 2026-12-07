@@ -14,10 +14,15 @@ XYFrame:SetScript("OnUpdate", function(self, elapsed)
   interval = interval + elapsed
   if(interval < 0.1) then return else interval = 0 end
   local map = C_Map.GetBestMapForUnit("player")
-  if not map then XYText:SetText("no map") return end
+  if not map then 
+    -- XYText:SetText("no map") 
+    return 
+  end
   local pos = C_Map.GetPlayerMapPosition(map, "player")
-  if not pos then XYText:SetText("--,--") return end
-  XYText:SetText(string.format("%.2f, %.2f", pos.x*100, pos.y*100))
+  if not pos then 
+    -- XYText:SetText("--,--") 
+  return end
+  -- XYText:SetText(string.format("%.2f, %.2f", pos.x*100, pos.y*100))
 end)
 
 XYFrame:SetScript("OnEnter", function(self, motion) 
@@ -34,6 +39,7 @@ end)
 SLASH_COORD1 = "/coord"
 SLASH_COORD2 = "/wp"
 SLASH_COORD3 = "/xy"
+SLASH_COORD4 = "/way"
 SlashCmdList.COORD = function(msg, editBox)
   --print("msg="..msg)
   local x, y = msg:match("^%s*(%d+%.?%d*)%s+(%d+%.?%d*)%s*$")
@@ -56,3 +62,74 @@ SlashCmdList.COORD = function(msg, editBox)
     C_SuperTrack.SetSuperTrackedUserWaypoint(true)
   end
 end
+
+-- 测试代码
+-- 1. 定义菜单生成函数（核心逻辑）
+-- 这个函数会在每次菜单弹出时被调用，用来构建菜单内容
+local function MyMenuGenerator(owner, rootDescription)
+  rootDescription:CreateTitle("小地图快捷菜单")
+  
+  -- 菜单项 A：执行自定义功能
+  rootDescription:CreateButton("德拉诺之王：要塞", function()
+      ShowGarrisonLandingPage(2)
+  end)
+  
+  -- 菜单项 B：执行另一个自定义功能
+  rootDescription:CreateButton("军团再临：职业大厅", function()
+    ShowGarrisonLandingPage(3)
+  end)
+  
+  -- 菜单项 C：执行第三个自定义功能
+  rootDescription:CreateButton("争霸艾泽拉斯：战争战役报告", function()
+    ShowGarrisonLandingPage(9)
+  end)
+
+  rootDescription:CreateButton("暗影国度：指挥台", function()
+    ShowGarrisonLandingPage(111)
+  end)
+end
+
+
+
+local btn = CreateFrame("Button", "ExMinimapPopupBtn", Minimap)
+btn:SetSize(32, 32)
+btn:SetPoint("TOPLEFT", Minimap, "TOPLEFT", 0, 0)
+btn:SetNormalTexture("Interface\\Icons\\INV_Misc_QuestionMark")
+btn:SetHighlightTexture("Interface\\Minimap\\UI-Minimap-ZoomButton-Highlight")
+
+--[[
+
+
+-- 
+UIDropDownMenu_Initialize(btn, function(self, level)
+  local info = UIDropDownMenu_CreateInfo()
+  info.text = "选项 A"
+  info.icon = "Interface\\Icons\\INV_Misc_Bag_08"
+  info.func = function() print("you click opt A") end
+  UIDropDownMenu_AddButton(info)
+
+  info = UIDropDownMenu_CreateInfo()
+  info.text = "选项 B"
+  info.func = function() print("you click opt B") end
+  UIDropDownMenu_AddButton(info)
+end, "MENU")
+--]]
+
+
+-- bind click event
+btn:SetScript("OnClick", function(self)
+  --print("btn:click")
+  -- CreateContextMenu 会在光标位置生成菜单
+  MenuUtil.CreateContextMenu(self, MyMenuGenerator)
+end)
+
+-- add mouse hover info
+btn:SetScript("OnEnter", function(self)
+  GameTooltip:SetOwner(self, "ANCHOR_LEFT")
+  GameTooltip:SetText("我的弹出菜单")
+  GameTooltip:Show()
+end)
+
+btn:SetScript("OnLeave", function()
+  GameTooltip:Hide()
+end)
