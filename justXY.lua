@@ -87,6 +87,20 @@ local function MyMenuGenerator(owner, rootDescription)
   rootDescription:CreateButton("暗影国度：指挥台", function()
     ShowGarrisonLandingPage(111)
   end)
+
+--[[
+  /console scriptErrors 1
+  SetCVar("scriptErrors", 1)
+  GetCVar("scriptErrors")
+--]]
+  local v = GetCVar("scriptErrors")
+  rootDescription:CreateButton("Toggle Lua错误："..v, function()
+    if v==1 then
+      SetCVar("scriptErrors", 0)
+    else
+      SetCVar("scriptErrors", 1)
+    end
+  end)
 end
 
 
@@ -97,23 +111,6 @@ btn:SetPoint("TOPLEFT", Minimap, "TOPLEFT", 0, 0)
 btn:SetNormalTexture("Interface\\Icons\\INV_Misc_QuestionMark")
 btn:SetHighlightTexture("Interface\\Minimap\\UI-Minimap-ZoomButton-Highlight")
 
---[[
-
-
--- 
-UIDropDownMenu_Initialize(btn, function(self, level)
-  local info = UIDropDownMenu_CreateInfo()
-  info.text = "选项 A"
-  info.icon = "Interface\\Icons\\INV_Misc_Bag_08"
-  info.func = function() print("you click opt A") end
-  UIDropDownMenu_AddButton(info)
-
-  info = UIDropDownMenu_CreateInfo()
-  info.text = "选项 B"
-  info.func = function() print("you click opt B") end
-  UIDropDownMenu_AddButton(info)
-end, "MENU")
---]]
 
 
 -- bind click event
