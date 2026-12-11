@@ -88,20 +88,24 @@ local function MyMenuGenerator(owner, rootDescription)
     ShowGarrisonLandingPage(111)
   end)
 
+  rootDescription:CreateDivider()
 --[[
   /console scriptErrors 1
   SetCVar("scriptErrors", 1)
   GetCVar("scriptErrors")
 --]]
-  local v = GetCVar("scriptErrors")
-  rootDescription:CreateButton("Toggle Lua错误："..v, function()
-    if v==1 then
-      SetCVar("scriptErrors", 0)
-    else
-      SetCVar("scriptErrors", 1)
-    end
-  end)
-end
+  rootDescription:CreateCheckbox("Lua错误开启", 
+    function() return (GetCVar("scriptErrors")=="1") and true or false end, 
+    function()
+      if GetCVar("scriptErrors")=="1" then
+        SetCVar("scriptErrors", 0)
+        --print("scriptErrors:0")
+      else
+        SetCVar("scriptErrors", 1)
+        --print("scriptErrors:1")
+      end
+    end)
+  end
 
 
 
@@ -121,12 +125,12 @@ btn:SetScript("OnClick", function(self)
 end)
 
 -- add mouse hover info
-btn:SetScript("OnEnter", function(self)
+btn:SetScript("OnEnter", function(self, motion)
   GameTooltip:SetOwner(self, "ANCHOR_LEFT")
   GameTooltip:SetText("我的弹出菜单")
   GameTooltip:Show()
 end)
 
-btn:SetScript("OnLeave", function()
+btn:SetScript("OnLeave", function(self, motion)
   GameTooltip:Hide()
 end)
