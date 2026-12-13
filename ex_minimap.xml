@@ -1,0 +1,10 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.blizzard.com/wow/ui/
+..\..\Blizzard_SharedXML\UI.xsd">
+    <Frame name="MyMinimapExtension" parent="Minimap">
+        <Size x="32" y="32"/>
+        <Anchors>
+            <Anchor point="CENTER" relativePoint="CENTER" x="0" y="0"/>
+        </Anchors>
+        <!-- 在这里添加你的纹理、按钮等子元素 -->
+    </Frame>
+</Ui>

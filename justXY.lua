@@ -110,10 +110,39 @@ local function MyMenuGenerator(owner, rootDescription)
 
 
 local btn = CreateFrame("Button", "ExMinimapPopupBtn", Minimap)
-btn:SetSize(32, 32)
-btn:SetPoint("TOPLEFT", Minimap, "TOPLEFT", 0, 0)
-btn:SetNormalTexture("Interface\\Icons\\INV_Misc_QuestionMark")
+
+-- btn:SetNormalTexture("Interface\\Icons\\INV_Misc_QuestionMark")
+-- use atlas texture
+btn:SetNormalAtlas("groupfinder-eye-single")
+
 btn:SetHighlightTexture("Interface\\Minimap\\UI-Minimap-ZoomButton-Highlight")
+--[[
+local icon = btn:CreateTexture(nil, "ARTWORK")
+icon:SetAllPoints(btn)
+icon:SetTexture("Interface\\Icons\\INV_Misc_QuestionMark") 
+icon:SetMask("Textures\\MinimapMask") 
+
+local alterBG = btn:CreateTexture(nil, "BORDER")
+alterBG:SetAtlas("GarrLanding-MinimapAlertBG", true)
+alterBG:SetAlpha(0)
+alterBG:Hide()
+--]]
+
+
+btn:SetSize(40, 40)
+
+-- 
+local function SetButtonPosition(button, radius, angle)
+  local x = math.cos(angle) * radius
+  local y = math.sin(angle) * radius
+  button:SetPoint("CENTER", Minimap, "CENTER", x, y)
+  button:SetFrameStrata("HIGH")
+  button:SetFrameLevel(Minimap:GetFrameLevel() + 10)
+end
+
+-- btn:SetPoint("TOPLEFT", Minimap, "TOPLEFT", 0, 0)
+SetButtonPosition(btn, Minimap:GetWidth()/2, math.pi * 0.75)
+
 
 
 
